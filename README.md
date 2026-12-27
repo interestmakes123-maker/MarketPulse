@@ -1,39 +1,147 @@
-# MarketPulse Advanced AI & ML
+# MarketPulse
 
-## Included modules
-- Historical price dashboard and chart
-- Experimental Random Forest next-session estimate with chronological holdout MAE
-- Keyword-based news sentiment from Google News RSS
-- Grounded rule-based stock assistant
-- Multi-stock comparison
-- K-Means stock grouping
-- Historical volatility and maximum drawdown
-- RSI, MACD, SMA, EMA and Bollinger Bands
-- K-Means historical regime grouping
-- Isolation Forest anomaly detection
-- SQLite sample portfolio
+### Financial Market Intelligence Platform
 
-## Run on Windows
-1. Extract this folder.
-2. Open a terminal in the `MarketPulse_Advanced` folder.
-3. Create a virtual environment:
-   `py -m venv venv`
-4. Activate it:
-   `venv\\Scripts\\activate`
-5. Install packages:
-   `pip install -r requirements.txt`
-6. Optional: copy `.env.example` to `.env` and add your Anthropic API key if you later connect a hosted LLM. The included assistant does not require an API key.
-7. Start:
-   `python -m uvicorn backend.main:app --reload`
-8. Open `http://127.0.0.1:8000`.
+**Explore. Analyze. Understand.**
 
-## Important limitations
-Yahoo Finance through yfinance is unofficial and may be delayed or unavailable. This is not a live trading feed.
-The prediction is an experimental Random Forest estimate, not a dependable forecast. It is trained on historical daily features and tested on a chronological holdout, but the small feature set and market non-stationarity limit reliability.
-Sentiment uses a transparent keyword baseline, not a trained transformer model. RSS headlines may be irrelevant or duplicated.
-Clustering/regime labels are statistical groupings, not predictions. Portfolio values use latest available quotes and ignore taxes, fees, dividends and corporate actions.
-The chatbot is a deterministic, data-grounded assistant, not a generative AI model. This avoids requiring paid API access and avoids fabricated answers.
-All modules are educational and not investment advice.
+MarketPulse is a full-stack financial market analysis platform built to explore Indian equities through historical market data, interactive visualizations, technical indicators and portfolio insights.
 
-## API documentation
-Open `http://127.0.0.1:8000/docs`.
+\<p align="center">   \<a href="[https://marketpulse-j981.onrender.com/](https://marketpulse-j981.onrender.com/)">     \<img src="[https://img.shields.io/badge/OPEN_LIVE_APPLICATION-1D8A70?style=for-the-badge](https://img.shields.io/badge/OPEN_LIVE_APPLICATION-1D8A70?style=for-the-badge)" />   \</a>   \<a href="[https://github.com/interestmakes123-maker/MarketPulse](https://github.com/interestmakes123-maker/MarketPulse)">     \<img src="[https://img.shields.io/badge/SOURCE_CODE-24292F?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/SOURCE_CODE-24292F?style=for-the-badge\&logo=github\&logoColor=white)" />   \</a> \</p>
+
+---
+
+## Project Overview
+
+MarketPulse brings essential stock market tracking and analytical capabilities into a single web application. It allows users to search for Indian stocks, examine historical price movements, compare securities and explore market indicators through an interactive dashboard.
+
+The application combines frontend technologies, Python-based backend services, financial data retrieval and analytical processing to create a unified market exploration experience.
+
+## Platform Capabilities
+
+| Module              | Functionality                                |
+| :------------------ | :------------------------------------------- |
+| Market Explorer     | Stock search and historical market data      |
+| Price Visualization | Interactive charts and price trends          |
+| Technical Analysis  | RSI, MACD and moving averages                |
+| Risk Intelligence   | Historical volatility and maximum drawdown   |
+| Market Regime       | Historical pattern classification            |
+| Anomaly Analysis    | Detection of unusual historical patterns     |
+| Stock Comparison    | Comparative stock analysis                   |
+| Portfolio Manager   | Holdings and investment performance tracking |
+| Market Assistant    | Chatbot for available market information     |
+| News Insights       | Market-related news information              |
+| Report Generation   | Downloadable PDF reports                     |
+
+## Technology Stack
+
+\<p>   \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=flat-square\&logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=flat-square\&logo=html5\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=flat-square\&logo=css3\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square\&logo=javascript\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white](https://img.shields.io/badge/Chart.js-FF6384?style=flat-square\&logo=chartdotjs\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-003B57?style=flat-square\&logo=sqlite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black](https://img.shields.io/badge/Render-46E3B7?style=flat-square\&logo=render\&logoColor=black)" /> \</p>
+
+| Category             | Tools                      |
+| :------------------- | :------------------------- |
+| Frontend Development | HTML, CSS, JavaScript      |
+| Data Visualization   | Chart.js                   |
+| Backend Development  | Python, FastAPI, Uvicorn   |
+| Financial Data       | Yahoo Finance (`yfinance`) |
+| Data Processing      | Pandas, NumPy              |
+| Database             | SQLite                     |
+| Deployment           | Render                     |
+| Version Control      | Git and GitHub             |
+
+## Application Architecture
+
+MarketPulse follows a layered application architecture:
+
+**Presentation Layer**
+
+Responsive web interface developed using HTML, CSS and JavaScript. It provides the dashboard, charts, search interface and user interactions.
+
+**Backend Layer**
+
+FastAPI handles application requests, API endpoints, market-data operations and communication between application components.
+
+**Analytics Layer**
+
+Python services process historical market information and calculate technical and risk-related indicators.
+
+**Data Layer**
+
+SQLite supports application data storage, while Yahoo Finance through `yfinance` provides market information.
+
+## Repository Organization
+
+The source code is organized into two primary application directories:
+
+| Directory / File    | Responsibility                               |
+| :------------------ | :------------------------------------------- |
+| `frontend/`         | User interface and client-side functionality |
+| `backend/`          | API endpoints and application logic          |
+| `backend/services/` | Market-data and analytical services          |
+| `requirements.txt`  | Python dependencies                          |
+| `.gitignore`        | Files excluded from version control          |
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Internet connection
+
+### Installation
+
+**Clone the repository**
+
+```bash
+git clone https://github.com/interestmakes123-maker/MarketPulse.git
+```
+
+**Navigate to the project directory**
+
+```bash
+cd MarketPulse
+```
+
+**Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**Start the application**
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Open the application in your browser:
+
+`http://localhost:8000`
+
+## Key Project Objectives
+
+- Develop a complete frontend and backend web application.
+- Integrate external financial market data.
+- Implement interactive financial visualizations.
+- Apply data processing and analytical techniques.
+- Build API-based communication between application layers.
+- Deploy a publicly accessible web application.
+
+## Data Disclaimer
+
+MarketPulse retrieves financial information through Yahoo Finance using `yfinance`. Data availability and update frequency depend on the provider; information may be delayed or historical.
+
+Technical indicators, risk measurements and historical market classifications are informational tools. They do not guarantee future market movements or constitute investment recommendations.
+
+## Developer
+
+**Sneha S D**
+
+B.Tech — Artificial Intelligence and Data Science
+
+[GitHub Repository](https://github.com/interestmakes123-maker/MarketPulse) · [Live Application](https://marketpulse-j981.onrender.com/)
+
+---
+
+\<p align="center">
+&#x20; \<sub>MarketPulse | Financial Data · Technology · Analytics\</sub>
+\</p>
