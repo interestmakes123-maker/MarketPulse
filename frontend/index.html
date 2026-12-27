@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MarketPulse | AI Market Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="notice">
+        MarketPulse uses Yahoo Finance via yfinance. Data may be delayed or end-of-day.
+        Educational use only; not investment advice.
+    </div>
+
+    <header>
+
+        <div class="brand">
+            <span class="logo">M</span>
+            <div>
+                MarketPulse
+                <small>AI MARKET INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <!-- STOCK SEARCH WITH AUTOCOMPLETE -->
+        <div class="search stock-search">
+
+            <div class="search-input-wrap">
+                <input
+                    id="symbol"
+                    value="RELIANCE"
+                    placeholder="Search company or NSE symbol..."
+                    autocomplete="off"
+                >
+
+                <div id="stockSuggestions" class="stock-suggestions"></div>
+            </div>
+
+            <button id="load">Analyse</button>
+
+        </div>
+
+        <div class="live" id="status">Connecting…</div>
+
+    </header>
+
+    <main>
+
+        <!-- MARKET SNAPSHOT -->
+        <section class="hero panel">
+
+            <div>
+                <span class="eyebrow">MARKET SNAPSHOT</span>
+                <h1 id="stockName">Your market, understood.</h1>
+                <p id="sub">Enter an NSE company name or symbol to begin.</p>
+            </div>
+
+            <div class="pricebox">
+                <strong id="price">—</strong>
+                <span id="change">—</span>
+            </div>
+
+        </section>
+
+
+        <!-- PRICE HISTORY AND TECHNICAL INTELLIGENCE -->
+        <section class="grid two">
+
+            <article class="panel">
+
+                <div class="sectionhead">
+                    <h2>Price history</h2>
+
+                    <select id="period">
+                        <option>1y</option>
+                        <option>3mo</option>
+                        <option>6mo</option>
+                        <option>2y</option>
+                        <option>5y</option>
+                        <option>max</option>
+                    </select>
+                </div>
+
+                <canvas id="chart"></canvas>
+
+            </article>
+
+
+            <article class="panel">
+
+                <h2>Technical intelligence</h2>
+
+                <div id="technical" class="metrics">
+                    Analyse a stock to load indicators.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- HISTORICAL STOCK RECORDS -->
+        <section class="panel history-panel">
+
+            <div class="sectionhead">
+
+                <div>
+                    <span class="eyebrow">HISTORICAL ANALYTICS</span>
+                    <h2>Daily Stock History</h2>
+
+                    <p class="muted">
+                        Explore historical stock prices year by year and month by month.
+                    </p>
+                </div>
+
+                <button id="downloadPDF">Download PDF ↓</button>
+
+            </div>
+
+
+            <div class="history-controls">
+
+                <div>
+                    <label for="historyYear">Select Year</label>
+
+                    <select id="historyYear">
+                        <option value="">Select year</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label for="historyMonth">Select Month</label>
+
+                    <select id="historyMonth">
+                        <option value="">Select month</option>
+                    </select>
+                </div>
+
+
+                <button id="loadHistory">View Records</button>
+
+            </div>
+
+
+            <div id="historySummary" class="metrics">
+                Select a stock, year and month to view historical records.
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table id="historyTable">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Open (₹)</th>
+                            <th>High (₹)</th>
+                            <th>Low (₹)</th>
+                            <th>Close (₹)</th>
+                            <th>Change (₹)</th>
+                            <th>Change (%)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="7">
+                                Historical records will appear here.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="muted" id="historyNote">
+                Historical data is obtained through Yahoo Finance.
+                Non-trading days are not included.
+            </p>
+
+        </section>
+
+
+        <!-- AI PRICE ESTIMATE, RISK AND MARKET REGIME -->
+        <section class="grid three">
+
+            <article class="panel">
+                <h2>AI price estimate</h2>
+                <div id="prediction">—</div>
+            </article>
+
+
+            <article class="panel">
+                <h2>Risk centre</h2>
+                <div id="risk">—</div>
+            </article>
+
+
+            <article class="panel">
+                <h2>Market regime</h2>
+                <div id="regime">—</div>
+            </article>
+
+        </section>
+
+
+        <!-- ANOMALY AND NEWS SENTIMENT -->
+        <section class="grid two">
+
+            <article class="panel">
+                <h2>Anomaly detection</h2>
+                <div id="anomaly">—</div>
+            </article>
+
+
+            <article class="panel">
+                <h2>News sentiment centre</h2>
+                <div id="sentiment">—</div>
+            </article>
+
+        </section>
+
+
+        <!-- STOCK COMPARISON AND CLUSTERING -->
+        <section class="grid two">
+
+            <article class="panel">
+
+                <h2>Stock comparison</h2>
+
+                <p class="muted">
+                    Compare up to six NSE symbols separated by commas.
+                </p>
+
+                <div class="inline">
+                    <input
+                        id="compareSymbols"
+                        value="RELIANCE,TCS,INFY"
+                    >
+
+                    <button id="compare">Compare</button>
+                </div>
+
+                <div id="comparison"></div>
+
+            </article>
+
+
+            <article class="panel">
+
+                <h2>ML stock clustering</h2>
+
+                <p class="muted">
+                    Groups stocks by one-year return, volatility and average volume.
+                </p>
+
+                <div class="inline">
+
+                    <input
+                        id="clusterSymbols"
+                        value="RELIANCE,TCS,INFY,HDFCBANK,ICICIBANK"
+                    >
+
+                    <button id="cluster">Cluster</button>
+
+                </div>
+
+                <div id="clustering"></div>
+
+            </article>
+
+        </section>
+
+
+        <!-- PORTFOLIO AND AI ASSISTANT -->
+        <section class="grid two">
+
+            <article class="panel">
+
+                <h2>Portfolio analyser</h2>
+
+                <div class="inline">
+
+                    <input
+                        id="holdingSymbol"
+                        placeholder="Symbol"
+                    >
+
+                    <input
+                        id="quantity"
+                        type="number"
+                        placeholder="Quantity"
+                    >
+
+                    <input
+                        id="avgPrice"
+                        type="number"
+                        placeholder="Avg buy price"
+                    >
+
+                    <button id="addHolding">Add</button>
+
+                </div>
+
+                <div id="portfolio"></div>
+
+            </article>
+
+
+            <article class="panel">
+
+                <h2>MarketPulse AI assistant</h2>
+
+                <p class="muted">
+                    Ask about the selected stock's price, risk,
+                    technical indicators or retrieved news.
+                </p>
+
+                <div class="inline">
+
+                    <input
+                        id="question"
+                        placeholder="Explain the risk for this stock…"
+                    >
+
+                    <button id="ask">Ask</button>
+
+                </div>
+
+                <div id="answer" class="answer">
+                    I answer from MarketPulse data, not speculation.
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            MarketPulse Advanced · Historical analytics are not guaranteed forecasts.
+            ML outputs are experimental.
+        </footer>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
