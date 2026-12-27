@@ -144,4 +144,40 @@ B.Tech — Artificial Intelligence and Data Science
 
 \<p align="center">
 &#x20; \<sub>MarketPulse | Financial Data · Technology · Analytics\</sub>
-\</p>
+\</p>\
+---
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png.png)
+
+### Historical Data
+![Historical Data](screenshots/historical.png)
+
+### Stock Comparison
+![Stock Comparison](screenshots/stockcomparision.png)
+
+### Portfolio Analyzer
+![Portfolio Analyzer](screenshots/PORTFOLIO%20ANALYZER.png)
+
+### Risk Centre
+![Risk Centre](screenshots/RISK%20CENTRE.png)
+
+### Market Regime
+![Market Regime](screenshots/MARKET%20REGIME.png)
+
+### AI Price Estimate
+![AI Price Estimate](screenshots/AI%20PRICE%20ESTIMATE.png)
+
+### Market Assistant
+![Market Assistant](screenshots/MARKET%20PULSE%20AI%20ASSISTANT.png)
+
+### News Sentiment Centre
+![News Sentiment](screenshots/NEWS%20SENTIMENT%20CENTRE.png)
+
+### Anomaly Detection
+![Anomaly Detection](screenshots/ANOMALY%20DETECTION.png)
+
+### ML Stock Clustering
+![ML Stock Clustering](screenshots/ML%20STOCK%20CLUSTERING.png)
